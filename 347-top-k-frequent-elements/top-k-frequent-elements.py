@@ -11,7 +11,9 @@ class Solution(object):
             reverse = True)
 
         # Extract the first k elements
-        result = [item[0] for item in sorted_items[:k]]
+        result = []
+        for item in sorted_items[:k]:
+            result.append(item[0])
 
         return result
        
