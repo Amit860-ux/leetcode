@@ -3,18 +3,23 @@ class Solution(object):
         mpp = {}
         for num in nums:
             mpp[num] = mpp.get(num, 0) + 1
+
         
-        # Sort the elements by frequency
-        sorted_items = sorted(
-            mpp.items(), 
-            key = lambda x:x[1], 
-            reverse = True)
+        # BUCKET SORT
 
-        # Extract the first k elements
-        result = []
-        for item in sorted_items[:k]:
-            result.append(item[0])
+        bucket = [[] for _ in range(len(nums) + 1)]
 
-        return result
-       
+        # Put elements in bucket
+        for num, freq in mpp.items():
+            bucket[freq].append(num)
+
+        # Traverse backwards to collect the k elements
+        ans = []
+
+        for i in range(len(bucket) -1, 0, -1):
+            for num in bucket[i]:
+                ans.append(num)
+
+                if len(ans) == k:
+                    return ans
         
